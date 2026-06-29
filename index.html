@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>#1 project</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #1c3947;
+            color: #6e3a57;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        h1 { color: #9f4e62; font-size: 24px; margin-bottom: 20px; }
+        p { line-height: 1.6; font-size: 16px; color: #555; }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .option-btn {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 2px solid #e0e0e0;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .option-btn:hover {
+            background-color: #ffccd5;
+            border-color: #9f4e62;
+        }
+
+        .action-btn {
+            background-color: #9f4e62;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .action-btn:hover { background-color: #9f4e62; }
+        
+        .comment-box {
+            font-size: 15px;
+            color: #444;
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            line-height: 1.5;
+            border-left: 4px solid #9f4e62;
+            text-align: left;
+        }
+        
+        .hidden { display: none; }
+        
+        .message {
+            color: #9f4e62;
+            font-weight: bold;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="start-section">
+        <h1>Welcome! ❤️</h1>
+        <p>
+            whats up bro, u surprised? lmao <br>
+            This is my level after the 3 classes at the only uni course I attended
+            <br>
+            <br>
+            Answer the question correctly and unlock a message from me—plus my playlist
+            <br>
+            ARE YOU READY?
+        </p>
+        <button class="action-btn" onclick="startQuiz()">YES I AM </button>
+    </div>
+
+    <div id="quiz-section" class="hidden">
+        <h1 id="quiz-number">Number 1</h1>
+        <p><strong id="quiz-question">What was the topic we talked about first?</strong></p>
+        <div class="options-container" id="options-container">
+            </div>
+    </div>
+
+    <div id="wrong-section" class="hidden">
+        <h1>❌ </h1>
+        <p id="wrong-text">I have a screenshot of the conversation!</p>
+        <div class="comment-box" id="wrong-comment-box">
+            忘れちゃったかあー、かなしいなぁ
+        </div>
+        <button class="action-btn" onclick="retryQuiz()">Let me try again pls </button>
+    </div>
+
+    <div id="correct-section" class="hidden">
+        <h1>🎉 Correct 🎉</h1>
+        <p id="correct-text">Dont get cocky—it'S only the first question bro</p>
+        <div id="image-area"></div>
+        <button class="action-btn" onclick="goToNextQuiz()">NEXT ➔</button>
+    </div>
+
+    <div id="message-section" class="hidden">
+        <h1> Happy 1 Month! </h1>
+        <p class="message">いつも本当にありがthanks これからもよろしくねん</p>
+
+        <p>
+            🎵 Here's your playlist. take it ：<br>
+            <a href="https://open.spotify.com/playlist/1AcR7NItvBBXAjBl9ULPK3?si=fzDKgeRqQS69IWHKx_nYcA" target="_blank" style="color: #9f4e62; text-decoration: underline; font-size: 14px; word-wrap: break-word;">
+                open it 🎧
+            </a>
+        </p>
+    </div>
+</div>
+
+<script>
+    // 💡
+    const quizData = [
+        {
+            number: "Number 1",
+            question: "What was the topic we talked about first?",
+            options: ["Hobbies", "Date ideas", "Types", "Politics"],
+            answer: 2, // 2番目の「Date ideas」が正解
+            correctText: "Dont get cocky—it'S only the first question bro",
+            wrongText: "I have a screenshot of the conversation!",
+            wrongComment: "忘れちゃったかあー、かなしいなぁ",
+            hasImage: true // 1問目だけスクショ画像を出すフラグ
+        },
+        {
+            number: "Number 2",
+            question: "What was my first impression of you?",
+            options: ["glasses", "handsome", "tall", "nerd"],
+            answer: 4, // 
+            correctText: "ごめんなsorry hehe but its truth. and i like it",
+            wrongText: "kinda yes but not really!",
+            wrongComment: "WTFです",
+            hasImage: false
+        },
+        {
+            number: "Number 3",
+            question: "What cake did we share on our second date?",
+            options: ["Cheesecake", "Mont Blanc", "Shortcake", "Chocolate cake"],
+            answer: 4,
+            correctText: "Technically, I ate like 90% of it while you were talking… so was it really sharing? It was just THAT good, sorry lol",
+            wrongText:"did u eat that?",
+            wrongComment:"Its my favolite sweets!",
+            hasImage: false
+        },
+        {
+            number: "Number 4",
+            question: "MY dream, 3-day, 2-night trip to DisneySea! Which of these did NOT happen?",
+            options: ["Suddenly changed plans from Tower of Terror to a show", "The breakfast bread was way terrible", "Center of the Earth was kinda lame", "There was no spoon for the jelly"],
+            answer: 3,
+            correctText: "I can't forget the confusion when everyone except me was laughing",
+            wrongText: "choose the thing that did NOT happen",
+            wrongComment: "come on bro, you were there too!",
+            hasImage: false
+        },
+        {
+            number: "Number 5",
+            question: "HARDEST last question. On our traumatic fourth date… how many drinks did I have in one night?",
+            options: ["5", "6", "7", "im sobercurious"],
+            answer: 2,
+            correctText: "I dont even wanna remember it... wait I dont remenber it ",
+            wrongText: "come on bro its the last question!",
+            wrongComment: "whats (3^3 + sqrt(64)) / 2 - floor(7^2 / 10) + (5!) / 60 - log10(1000)",
+            hasImage: false
+        }
+    ];
+
+    let currentQuizIndex = 0;
+
+    // スタートボタン
+    function startQuiz() {
+        document.getElementById("start-section").classList.add("hidden");
+        loadQuiz();
+    }
+
+    // クイズの画面を表示する関数
+    function loadQuiz() {
+        const currentQuiz = quizData[currentQuizIndex];
+        
+        // テキストを書き換える
+        document.getElementById("quiz-number").innerText = currentQuiz.number;
+        document.getElementById("quiz-question").innerText = currentQuiz.question;
+        
+        // 選択肢ボタンを自動生成する
+        const container = document.getElementById("options-container");
+        container.innerHTML = ""; // 一旦リセット
+        
+        currentQuiz.options.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.className = "option-btn";
+            button.innerText = option;
+            button.onclick = () => selectOption(index + 1); // 1から始まる番号を渡す
+            container.appendChild(button);
+        });
+
+        document.getElementById("quiz-section").classList.remove("hidden");
+    }
+
+    // ボタンが押された時の判定
+    function selectOption(selectedNumber) {
+        const currentQuiz = quizData[currentQuizIndex];
+        document.getElementById("quiz-section").classList.add("hidden");
+
+        if (selectedNumber === currentQuiz.answer) {
+            // 正解のテキストを設定
+            document.getElementById("correct-text").innerText = currentQuiz.correctText;
+            
+            const imageArea = document.getElementById("image-area");
+            
+            // 💡 1問目と5問目でそれぞれ違う画像を出す処理
+            if (currentQuizIndex === 0) {
+        
+                imageArea.innerHTML = `<img src="first-talk.png.jpg" alt="eyyy" style="max-width: 100%; border-radius: 8px; margin: 15px 0; display: block; margin-left: auto; margin-right: auto;" onerror="alert('1問目の画像が見つかりません！ファイル名を確認してね')">`;
+            } else if (currentQuizIndex === 4) {
+                // 🎉 5問目の思い出スクショ！
+                
+                imageArea.innerHTML = `<img src="drink.jpg" alt="ラストの思い出" style="max-width: 100%; border-radius: 8px; margin: 15px 0; display: block; margin-left: auto; margin-right: auto;" onerror="alert('5問目の画像が見つかりません！ファイル名を確認してね')">`;
+            } else {
+                imageArea.innerHTML = ""; // 画像がない問題は空にする
+            }
+
+            document.getElementById("correct-section").classList.remove("hidden");
+        } else {
+            // 不正解のテキストを設定
+            document.getElementById("wrong-text").innerText = currentQuiz.wrongText;
+            document.getElementById("wrong-comment-box").innerText = currentQuiz.wrongComment;
+            document.getElementById("wrong-section").classList.remove("hidden");
+        }
+    }
+
+    // 解き直し
+    function retryQuiz() {
+        document.getElementById("wrong-section").classList.add("hidden");
+        document.getElementById("quiz-section").classList.remove("hidden");
+    }
+
+    // 次の問題へ（または終了画面へ）
+    function goToNextQuiz() {
+        document.getElementById("correct-section").classList.add("hidden");
+        
+        currentQuizIndex++; // 次の問題に進める
+        
+        if (currentQuizIndex < quizData.length) {
+            // まだ問題があるなら次の問題をロード
+            loadQuiz();
+        } else {
+            // 全問終わったら最終メッセージ
+            document.getElementById("message-section").classList.remove("hidden");
+        }
+    }
+</script>
+
+</body>
+</html>
